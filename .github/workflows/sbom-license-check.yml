@@ -1,0 +1,18 @@
+name: SBOM License Check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  sbom:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install syft
+        uses: anchore/sbom-action/download-syft@v0
+      - name: Generate SBOM (dir)
+        run: syft dir:. -o spdx-json=sbom.pr.spdx.json || true
+      - name: Check license policy
+        run: python3 tools/sbom_license_check.py sbom.pr.spdx.json || true

@@ -1,0 +1,10 @@
+prefix=${pcfiledir}/../..
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: hypergrid
+Description: HyperGrid-AI path planning library
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lhypergrid
+Cflags: -I${includedir}

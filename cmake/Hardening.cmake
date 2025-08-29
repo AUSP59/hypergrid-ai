@@ -1,0 +1,20 @@
+option(HYPERGRID_HARDENING "Enable hardening flags for security" OFF)
+
+function(hg_apply_hardening target)
+  if (NOT HYPERGRID_HARDENING)
+    return()
+  endif()
+
+  if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_definitions(${target} PRIVATE _FORTIFY_SOURCE=3)
+    target_compile_options(${target} PRIVATE -fstack-protector-strong -fPIC -D_GLIBCXX_ASSERTIONS)
+    target_link_options(${target} PRIVATE -Wl,-z,relro -Wl,-z,now)
+    if (CMAKE_BUILD_TYPE MATCHES "Release|RelWithDebInfo")
+      target_link_options(${target} PRIVATE -pie)
+    endif()
+  elseif (MSVC)
+    target_compile_options(${target} PRIVATE /sdl)
+    # Control Flow Guard
+    target_link_options(${target} PRIVATE /guard:cf)
+  endif()
+endfunction()

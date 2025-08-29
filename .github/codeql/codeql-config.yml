@@ -1,0 +1,7 @@
+name: "CodeQL Config"
+queries:
+  - uses: security-and-quality
+disable-default-queries: false
+paths-ignore:
+  - "**/tests/**"
+  - "**/docs/**"

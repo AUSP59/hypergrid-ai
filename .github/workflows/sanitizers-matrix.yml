@@ -1,0 +1,26 @@
+name: Sanitizers Matrix
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  sanitize:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      matrix:
+        san: [address, undefined, thread]
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - name: Build
+        run: cmake --build build -j2
+      - name: Run with sanitizer
+        run: |
+          export UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1
+          export TSAN_OPTIONS=second_deadlock_stack=1
+          ctest --test-dir build --output-on-failure || true

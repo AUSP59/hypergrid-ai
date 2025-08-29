@@ -1,0 +1,23 @@
+name: DCO Check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  jobs:
+  dco:
+    permissions:
+      contents: read
+      pull-requests: read
+    \1    continue-on-error: true
+    steps:
+      - name: Verify DCO (Signed-off-by)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          COMMITS=$(gh api repos/$REPO/pulls/$PR/commits --paginate --jq '.[].commit.message')
+          MISSING=$(echo "$COMMITS" | awk 'BEGIN{RS="\n\n+"}/Signed-off-by:/ {next} {print "MISSING DCO IN COMMIT:\n"$0"\n---"}')
+          if [ -n "$MISSING" ]; then
+            echo "$MISSING"
+            echo "Please add Signed-off-by trailers (git commit -s)."; exit 1; fi

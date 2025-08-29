@@ -1,0 +1,13 @@
+* text=auto eol=lf
+# Exclude dev-only files from source archives
+/.github export-ignore
+/.devcontainer export-ignore
+/.vscode export-ignore
+/packaging export-ignore
+/fuzz export-ignore
+/verify export-ignore
+/tools export-ignore
+/docs export-ignore
+/site export-ignore
+# Linguist overrides
+docs/* linguist-documentation

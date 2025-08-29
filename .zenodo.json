@@ -1,0 +1,18 @@
+{
+  "title": "HyperGrid-AI",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Saavedra, Alan",
+      "affiliation": "HyperGrid-AI Maintainers"
+    }
+  ],
+  "description": "Verifiable path planning primitives in modern C++20 with comprehensive engineering, security, and governance.",
+  "license": "MIT",
+  "keywords": [
+    "C++",
+    "path planning",
+    "grid",
+    "OSS"
+  ]
+}

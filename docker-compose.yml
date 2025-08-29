@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.runtime
+    read_only: true
+    cap_drop: ["ALL"]
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD", "/app/hypergrid-serve", "--healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 3

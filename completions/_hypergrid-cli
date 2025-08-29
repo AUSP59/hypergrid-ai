@@ -1,0 +1,1 @@
+#compdef hypergrid-cli\n_arguments '--help[show help]' '--version[show version]' '--astar[run A*]' '--cbs[run CBS]'

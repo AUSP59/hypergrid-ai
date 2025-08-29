@@ -1,0 +1,16 @@
+name: Reproducibility
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  permissions:
+  contents: read
+jobs:
+  repro:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Repro check
+        run: bash verify/repro_check.sh

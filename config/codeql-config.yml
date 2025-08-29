@@ -1,0 +1,7 @@
+name: "HyperGrid-AI CodeQL Config"
+queries:
+  - uses: security-and-quality
+paths-ignore:
+  - third_party/**
+  - build/**
+  - docs/**

@@ -1,0 +1,11 @@
+Source: hypergrid-ai
+Section: utils
+Priority: optional
+Maintainer: HyperGrid-AI Maintainers <maintainers@example.com>
+Standards-Version: 4.6.2
+Build-Depends: debhelper-compat (= 13), cmake
+
+Package: hypergrid-ai
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Verifiable, portable path planning on hex grids

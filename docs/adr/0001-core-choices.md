@@ -1,0 +1,1 @@
+Use axial hex coords; A*; zero deps; optional Qt UI.

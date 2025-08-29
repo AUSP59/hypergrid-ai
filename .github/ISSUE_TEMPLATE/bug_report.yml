@@ -1,0 +1,17 @@
+name: Bug report
+description: Report a bug
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes: { label: What happened?, description: Describe the bug }
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes: { label: Reproduction, description: Steps to reproduce }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected behavior }
+  - type: textarea
+    id: env
+    attributes: { label: Environment, description: OS, compiler, versions }

@@ -1,0 +1,21 @@
+name: cosign-sign
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  sign:
+    if: ${{ secrets.COSIGN_PRIVATE_KEY != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build artifacts
+        run: cmake -S . -B build -D CMAKE_BUILD_TYPE=Release && cmake --build build && tar czf hypergrid-artifacts.tgz -C build .
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3.6.0
+      - name: Sign
+        run: echo "${{ secrets.COSIGN_PRIVATE_KEY }}" > cosign.key && cosign sign-blob --yes --key cosign.key hypergrid-artifacts.tgz

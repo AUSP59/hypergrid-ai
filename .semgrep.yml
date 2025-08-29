@@ -1,0 +1,15 @@
+rules:
+  - id: cpp-dangerous-functions
+    languages: [cpp]
+    message: "Avoid dangerous C functions; prefer safer C++ utilities"
+    severity: WARNING
+    patterns:
+      - pattern: |
+          $X = gets(...)
+  - id: cpp-non-const-global
+    languages: [cpp]
+    message: "Non-const global variable"
+    severity: INFO
+    patterns:
+      - pattern: |
+          $T $X;

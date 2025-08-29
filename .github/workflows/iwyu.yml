@@ -1,0 +1,21 @@
+name: Include-What-You-Use
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  iwyu:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install IWYU
+        run: sudo apt-get update && sudo apt-get install -y iwyu
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release || true
+      - name: Run IWYU (warn-only)
+        run: |
+          files=$(git ls-files "**/*.cpp" "**/*.cc" "**/*.cxx" || true)
+          for f in $files; do iwyu -Xiwyu --mapping_file=/usr/lib/clang/*/share/iwyu/include-what-you-use/mapping.imp -Iinclude "$f" || true; done

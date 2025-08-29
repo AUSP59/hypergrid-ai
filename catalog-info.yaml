@@ -1,0 +1,9 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: hypergrid-ai
+  description: Verifiable path planning primitives in modern C++
+spec:
+  type: library
+  owner: maintainers
+  lifecycle: production

@@ -1,0 +1,22 @@
+name: cmake-format
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  check:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cmake-format
+        run: pipx install cmakelang || pip install --user cmakelang
+      - name: Run cmake-format (warn-only)
+        run: |
+          files=$(git ls-files "**/CMakeLists.txt" "**/*.cmake" || true)
+          if [ -n "$files" ]; then ~/.local/bin/cmake-format --version || cmake-format --version; fi
+          for f in $files; do
+            echo "Checking $f"
+            (~/.local/bin/cmake-format -c .cmake-format.yaml "$f" >/tmp/format.out || cmake-format -c .cmake-format.yaml "$f" >/tmp/format.out) && true
+          done

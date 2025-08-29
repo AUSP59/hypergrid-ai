@@ -1,0 +1,7 @@
+rules:
+  - id: c-dangerous-strcpy
+    patterns:
+      - pattern: strcpy($X, $Y)
+    message: "Avoid strcpy; use safer alternatives."
+    languages: [c]
+    severity: WARNING

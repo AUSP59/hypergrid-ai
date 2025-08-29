@@ -1,0 +1,14 @@
+[build-system]
+requires = ["scikit-build-core", "pybind11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "hypergrid-ai"
+version = "0.0.0"
+description = "Python bindings for HyperGrid-AI (template)"
+authors = [{name="HyperGrid-AI Maintainers"}]
+license = "MIT"
+
+[tool.scikit-build]
+cmake.verbose = true
+wheel.py-api = "py3"

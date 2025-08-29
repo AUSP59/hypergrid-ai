@@ -1,0 +1,7 @@
+title = "HyperGrid-AI Gitleaks Config"
+[allowlist]
+description = "Allow common false positives"
+regexes = [
+  '''(?i)BEGIN PUBLIC KEY''',
+  '''(?i)-----BEGIN'''
+]

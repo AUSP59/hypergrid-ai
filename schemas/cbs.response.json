@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "found": {
+      "type": "boolean"
+    },
+    "nodes": {
+      "type": "integer"
+    },
+    "cost": {
+      "type": "integer"
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cost": {
+            "type": "integer"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "q": {
+                  "type": "integer"
+                },
+                "r": {
+                  "type": "integer"
+                },
+                "t": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "q",
+                "r",
+                "t"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "found"
+  ],
+  "additionalProperties": false
+}

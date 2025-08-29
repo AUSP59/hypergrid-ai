@@ -1,0 +1,19 @@
+name: JSON Lint
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  jq:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install jq
+        run: sudo apt-get update && sudo apt-get install -y jq
+      - name: Validate JSON (warn-only)
+        run: |
+          for f in $(git ls-files "*.json"); do
+            echo "Checking $f"; jq empty "$f" || true
+          done

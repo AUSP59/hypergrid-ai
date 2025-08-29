@@ -1,0 +1,12 @@
+name: Release Drafter
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  jobs:
+  update_release_draft:
+    \1    continue-on-error: true
+    steps:
+      - uses: release-drafter/release-drafter@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

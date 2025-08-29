@@ -1,0 +1,16 @@
+name: yamllint
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  lint:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install yamllint
+        run: pipx install yamllint || pip install --user yamllint
+      - name: Run yamllint (warn-only)
+        run: ~/.local/bin/yamllint -c .yamllint.yml . || yamllint -c .yamllint.yml . || true

@@ -1,0 +1,16 @@
+name: openapi-lint
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  spectral:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install spectral
+        run: npm install -g @stoplight/spectral-cli
+      - name: Lint OpenAPI
+        run: spectral lint -r .spectral.yaml docs/openapi.yaml

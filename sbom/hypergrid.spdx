@@ -1,0 +1,20 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: HyperGrid-AI
+DocumentNamespace: https://example.org/spdx/hypergrid-ai/1.0
+Creator: Tool: ChatGPT Project Generator
+Created: 2025-08-28T00:00:00Z
+
+##### Packages #####
+PackageName: hypergrid-core
+SPDXID: SPDXRef-Package-hypergrid-core
+PackageLicenseConcluded: Apache-2.0
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: true
+
+##### Files (subset) #####
+FileName: include/hypergrid/hex.hpp
+SPDXID: SPDXRef-File-hex-hpp
+FileChecksum: SHA256: TO_BE_FILLED_POST_BUILD
+LicenseConcluded: Apache-2.0

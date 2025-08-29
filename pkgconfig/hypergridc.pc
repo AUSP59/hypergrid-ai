@@ -1,0 +1,10 @@
+prefix=/usr/local
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: hypergridc
+Description: HyperGrid-AI C API
+Version: 8.0.0
+Libs: -L${libdir} -lhypergridc
+Cflags: -I${includedir}

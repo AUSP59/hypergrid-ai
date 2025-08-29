@@ -1,0 +1,23 @@
+option(HYPERGRID_ENABLE_LTO "Enable Link-Time Optimization when supported" OFF)
+option(HYPERGRID_PGO_GENERATE "Build with instrumentation to record PGO profiles" OFF)
+set(HYPERGRID_PGO_USE "" CACHE STRING "Use PGO profile file/path (.profdata|.gcda) if provided")
+
+function(hg_apply_optimizations target)
+  if (HYPERGRID_ENABLE_LTO)
+    include(CheckIPOSupported)
+    check_ipo_supported(RESULT ipo_ok OUTPUT ipo_msg)
+    if (ipo_ok)
+      set_property(TARGET ${target} PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+    endif()
+  endif()
+
+  if (HYPERGRID_PGO_GENERATE AND (CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU"))
+    target_compile_options(${target} PRIVATE -fprofile-generate)
+    target_link_options(${target} PRIVATE -fprofile-generate)
+  endif()
+
+  if (HYPERGRID_PGO_USE AND (CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU"))
+    target_compile_options(${target} PRIVATE -fprofile-use=${HYPERGRID_PGO_USE} -fprofile-correction)
+    target_link_options(${target} PRIVATE -fprofile-use=${HYPERGRID_PGO_USE})
+  endif()
+endfunction()

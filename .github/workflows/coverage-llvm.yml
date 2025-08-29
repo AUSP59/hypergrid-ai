@@ -1,0 +1,27 @@
+name: Coverage (LLVM)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  coverage:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install llvm-cov
+        run: sudo apt-get update && sudo apt-get install -y llvm
+      - name: Configure (coverage)
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="--coverage -fprofile-instr-generate -fcoverage-mapping"
+      - name: Build & Test
+        run: cmake --build build -j && ctest --test-dir build --output-on-failure || true
+      - name: Generate coverage HTML
+        run: |
+          llvm-profdata merge -sparse $(find . -name "*.profraw") -o default.profdata || true
+          llvm-cov show $(find build -maxdepth 1 -type f -executable -print -quit 2>/dev/null || echo build/*) \
+            -instr-profile=default.profdata -format=html -output-dir=coverage-html -ignore-filename-regex='(tests?|/usr/|/opt/)' || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-html
+          path: coverage-html

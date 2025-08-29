@@ -1,0 +1,10 @@
+AppDir:
+  path: ./AppDir
+  app_info:
+    id: org.hypergrid.HyperGridAI
+    name: HyperGrid-AI
+    exec: usr/bin/hypergrid_cli
+    version: 0.1.0
+  files:
+    include:
+      - /usr/local/bin/hypergrid_cli

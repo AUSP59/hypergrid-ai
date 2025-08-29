@@ -1,0 +1,15 @@
+PortSystem          1.0
+name                hypergrid-ai
+version             0.1.0
+categories          science
+license             MIT
+maintainers         AUSP59
+description         Verifiable path planning primitives
+homepage            https://github.com/AUSP59/HyperGrid-AI
+master_sites        https://github.com/AUSP59/HyperGrid-AI/archive/refs/tags/
+distname            v${version}
+use_configure       no
+build.cmd           cmake
+build.args          -S . -B build -G Ninja && cmake --build build -j
+destroot.cmd        cmake
+destroot.args       --install build --prefix=${destroot}${prefix}

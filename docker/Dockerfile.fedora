@@ -1,0 +1,6 @@
+FROM fedora:40
+RUN dnf -y update && dnf -y install cmake ninja-build gcc-c++ git && dnf clean all
+WORKDIR /src
+COPY . .
+RUN cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+CMD ["/bin/bash"]

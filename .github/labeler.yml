@@ -1,0 +1,8 @@
+docs: ['docs/**', '**/*.md']
+ci: ['.github/workflows/**']
+build: ['CMakeLists.txt', 'cmake/**', 'toolchains/**', 'CMakePresets.json']
+code: ['src/**', 'include/**']
+tests: ['tests/**', 'fuzz/**']
+packaging: ['packaging/**']
+docker: ['docker/**']
+security: ['SECURITY.md', 'policies/**', 'sbom/**']

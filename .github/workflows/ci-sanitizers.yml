@@ -1,0 +1,18 @@
+name: ci-sanitizers
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  asan-ubsan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: CXX=clang++ cmake -S . -B build -D HYPERGRID_ENABLE_TESTS=ON -D CMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"
+      - name: Build
+        run: cmake --build build -j 2
+      - name: Test
+        run: ASAN_OPTIONS=detect_leaks=1 ctest --test-dir build --output-on-failure

@@ -1,0 +1,11 @@
+# Skeleton WinGet manifest; replace URL and SHA256 for real release.
+PackageIdentifier: HyperGridAI.HyperGridAI
+PackageVersion: 0.1.0
+PackageName: HyperGrid-AI
+Publisher: HyperGrid-AI
+License: MIT
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    InstallerUrl: REPLACE_WITH_URL
+    InstallerSha256: REPLACE_WITH_SHA256

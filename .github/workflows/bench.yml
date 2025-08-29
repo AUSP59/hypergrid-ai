@@ -1,0 +1,18 @@
+name: Bench (manual)
+on: { workflow_dispatch: {} }
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build bench example
+        run: c++ -std=c++20 -Iinclude examples/bench_example.cpp -O2 -o bench_example
+      - name: Run
+        run: ./bench_example > bench.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-csv
+          path: bench.csv

@@ -1,0 +1,21 @@
+name: Coverage HTML
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  permissions:
+  contents: read
+jobs:
+  coverage:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install llvm-cov
+        run: sudo apt-get update && sudo apt-get install -y llvm
+      - name: Generate coverage
+        run: bash tools/coverage_llvm.sh
+      - name: Upload HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-html
+          path: coverage/html

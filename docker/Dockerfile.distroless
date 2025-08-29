@@ -1,0 +1,5 @@
+# Build stage left to release Dockerfile; this is final runtime minimal
+FROM gcr.io/distroless/cc-debian12:nonroot
+COPY /usr/local/bin/hypergrid_cli /usr/local/bin/hypergrid_cli
+USER nonroot:nonroot
+ENTRYPOINT ["/usr/local/bin/hypergrid_cli","--help"]

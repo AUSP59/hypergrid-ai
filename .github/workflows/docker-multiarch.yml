@@ -1,0 +1,8 @@
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+name: Docker Multi-Arch (GHCR)
+on:
+  workflow_dispatch:
+  jobs:
+  build-

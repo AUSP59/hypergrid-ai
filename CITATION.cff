@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "HyperGrid-AI"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: "HyperGrid-AI Maintainers"
+repository-code: "https://github.com/AUSP59/HyperGrid-AI"
+license: "MIT"
+keywords: ["C++", "path planning", "AI", "OSS"]
+version: "0.0.0"

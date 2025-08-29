@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HyperGrid CLI Output",
+  "type": "object",
+  "required": [
+    "found"
+  ],
+  "properties": {
+    "found": {
+      "type": "boolean"
+    },
+    "cost": {
+      "type": "integer"
+    },
+    "algo": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "integer"
+        },
+        "r": {
+          "type": "integer"
+        }
+      }
+    },
+    "path": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "integer"
+          },
+          "r": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

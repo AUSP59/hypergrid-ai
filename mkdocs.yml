@@ -1,0 +1,11 @@
+site_name: HyperGrid-AI Docs
+nav:
+  - Home: README.md
+  - Whitepaper: docs/WHITEPAPER.md
+  - Architecture: docs/ARCHITECTURE.md
+  - Threat Model: docs/THREAT-STRIDE.md
+  - Ethics: docs/ETHICS.md
+  - Accessibility: docs/ACCESSIBILITY.md
+  - Reproducible Builds: docs/REPRODUCIBLE_BUILDS.md
+theme:
+  name: material

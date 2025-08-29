@@ -1,0 +1,15 @@
+name: Header Self-Check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  headers:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run header self-check
+        run: bash tools/headers_selfcheck.sh

@@ -1,0 +1,7 @@
+// Simple Emscripten toolchain (requires EMSDK env)
+set(CMAKE_SYSTEM_NAME WebAssembly)
+set(CMAKE_C_COMPILER emcc)
+set(CMAKE_CXX_COMPILER em++)
+set(CMAKE_AR emar)
+set(CMAKE_RANLIB emranlib)
+set(CMAKE_EXECUTABLE_SUFFIX ".wasm")

@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: {{ include "hypergrid-ai.fullname" . }} }
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector: { matchLabels: { app: {{ include "hypergrid-ai.name" . }} } }
+  template:
+    metadata: { labels: { app: {{ include "hypergrid-ai.name" . }} } }
+    spec:
+      containers:
+      - name: server
+        image: {{ .Values.image }}
+        args: ["8080"]
+        ports: [{ containerPort: 8080 }]

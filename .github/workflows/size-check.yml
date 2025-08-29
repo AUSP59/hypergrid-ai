@@ -1,0 +1,20 @@
+name: Size Budget
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (Release)
+        run: |
+          sudo apt-get update && sudo apt-get install -y cmake ninja-build
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j2 || true
+      - name: Enforce size budget (warn-only)
+        run: python3 tools/size_check.py || true

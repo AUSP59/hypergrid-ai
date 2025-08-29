@@ -1,0 +1,21 @@
+name: clang-format check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  fmt:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang-format
+        run: sudo apt-get update && sudo apt-get install -y clang-format
+      - name: Check formatting (warn-only)
+        run: |
+          files=$(git ls-files '*.[ch]pp' '*.[ch]xx' '*.[ch]')
+          if [ -n "$files" ]; then
+            clang-format --version
+            diff -u <(cat $files) <(clang-format $files) || true
+          fi

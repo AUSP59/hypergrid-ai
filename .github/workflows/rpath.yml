@@ -1,0 +1,17 @@
+name: RPATH Sanity (manual)
+on: { workflow_dispatch: {} }
+permissions:
+  contents: read
+jobs:
+  rpath:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build chrpath
+      - name: Build & check
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j2 || true
+          bash tools/rpath_check.sh || true

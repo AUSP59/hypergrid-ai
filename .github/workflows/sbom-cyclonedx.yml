@@ -1,0 +1,20 @@
+name: SBOM (CycloneDX)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  sbom:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install syft
+        uses: anchore/sbom-action/download-syft@v0
+      - name: Generate CycloneDX JSON
+        run: syft dir:. -o cyclonedx-json=sbom.cdx.json || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cdx.json

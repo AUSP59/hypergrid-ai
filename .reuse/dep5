@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: HyperGrid-AI
+Upstream-Contact: maintainers@example.org
+Source: https://example.org/hypergrid-ai
+Files: *
+Copyright: 2025 HyperGrid-AI Contributors
+License: Apache-2.0

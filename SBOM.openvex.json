@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://openvex.dev/ns/v0.2.0"
+  ],
+  "author": "HyperGrid-AI",
+  "statement": [
+    {
+      "vulnerability": [
+        "CVE-0000-0000"
+      ],
+      "status": "not_affected",
+      "justification": "component_not_present",
+      "products": [
+        "pkg:generic/hypergrid-ai@0.1.0"
+      ]
+    }
+  ]
+}

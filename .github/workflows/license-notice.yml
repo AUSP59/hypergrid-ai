@@ -1,0 +1,21 @@
+name: License NOTICE (artifact)
+on:
+  workflow_dispatch:
+  permissions:
+  contents: read
+jobs:
+  notice:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate NOTICE from SBOM
+        run: |
+          if [ -f sbom/sbom.spdx.json ]; then
+            python3 tools/sbom_notice.py sbom/sbom.spdx.json > NOTICE.generated || true
+          else
+            echo "No SBOM found, run syft to generate one." > NOTICE.generated
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NOTICE
+          path: NOTICE.generated

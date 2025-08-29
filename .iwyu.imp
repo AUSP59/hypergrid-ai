@@ -1,0 +1,2 @@
+# IWYU mappings (example; extend as needed)
+{ include: [ <bits/stdc++.h>, private, "<vector>" ] }

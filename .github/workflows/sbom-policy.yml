@@ -1,0 +1,20 @@
+name: SBOM Policy
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  permissions:
+  contents: read
+jobs:
+  policy:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OPA
+        run: curl -L -o /usr/local/bin/opa https://openpolicyagent.org/downloads/latest/opa_linux_amd64 && chmod +x /usr/local/bin/opa
+      - name: Evaluate policy (warn-only)
+        run: |
+          if [ -f sbom/sbom.json ]; then
+            opa eval --format=pretty --input sbom/sbom.json -d verify/policies 'data'
+          else
+            echo "No sbom/sbom.json present"; fi

@@ -1,0 +1,3 @@
+# Add reformat commit SHAs here to keep git blame meaningful.
+# Example:
+# 1234567890abcdef1234567890abcdef12345678 clang-format: apply project-wide style

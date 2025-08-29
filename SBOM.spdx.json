@@ -1,0 +1,39 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "HyperGrid-AI SPDX",
+  "documentNamespace": "https://example.org/spdx/hypergrid-ai/2025-08-29T00:25:28Z",
+  "creationInfo": {
+    "created": "2025-08-29T00:25:28Z",
+    "creators": [
+      "Organization: HyperGrid-AI"
+    ]
+  },
+  "packages": [
+    {
+      "name": "HyperGrid-AI",
+      "SPDXID": "SPDXRef-Package-HG",
+      "versionInfo": "0.1.0",
+      "licenseConcluded": "Apache-2.0",
+      "downloadLocation": "NOASSERTION"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-Package-HG",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-Qt6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-HG",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-OpenMP"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-HG",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-MPI"
+    }
+  ]
+}

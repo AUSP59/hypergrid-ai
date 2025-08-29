@@ -1,0 +1,10 @@
+HYPERGRID_0.3 {
+  global:
+    hg_make_uniform_grid;
+    hg_free_grid;
+    hg_set_cell;
+    hg_astar;
+    hg_free_path_result;
+  local:
+    *;
+};

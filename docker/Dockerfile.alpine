@@ -1,0 +1,6 @@
+FROM alpine:3.20
+RUN apk add --no-cache build-base cmake ninja
+WORKDIR /src
+COPY . .
+RUN cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+CMD ["/bin/sh"]

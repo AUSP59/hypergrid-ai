@@ -1,0 +1,21 @@
+name: clang-tidy
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  tidy:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang-tidy
+        run: sudo apt-get update && sudo apt-get install -y clang-tidy
+      - name: Run clang-tidy (warn-only)
+        run: |
+          files=$(git ls-files "**/*.cpp" "**/*.hpp" "**/*.h" "**/*.cc" "**/*.cxx" || true)
+          if [ -n "$files" ]; then
+            clang-tidy --version
+            clang-tidy $files -- -std=c++20 -Iinclude || true
+          fi

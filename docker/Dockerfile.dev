@@ -1,0 +1,5 @@
+FROM debian:stable-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake ninja-build clang git python3-pip && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+CMD ["bash", "-lc", "cmake -S . -B build -G Ninja && cmake --build build -j && ctest --test-dir build"]

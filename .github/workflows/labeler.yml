@@ -1,0 +1,16 @@
+name: PR Labeler
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  jobs:
+  label:
+    permissions:
+      pull-requests: write
+      contents: read
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/labeler@v5
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          configuration-path: .github/labeler.yml

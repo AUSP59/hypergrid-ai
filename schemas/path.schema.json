@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HyperGrid Path JSON",
+  "type": "object",
+  "required": [
+    "found",
+    "cost",
+    "path",
+    "version"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "found": {
+      "type": "boolean"
+    },
+    "cost": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "path": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "q",
+          "r"
+        ],
+        "properties": {
+          "q": {
+            "type": "integer"
+          },
+          "r": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

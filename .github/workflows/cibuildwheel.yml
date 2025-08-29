@@ -1,0 +1,20 @@
+name: cibuildwheel
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  build_wheels:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Build wheels
+        run: |
+          pip install cibuildwheel
+          cd bindings/python
+          cibuildwheel --output-dir wheelhouse

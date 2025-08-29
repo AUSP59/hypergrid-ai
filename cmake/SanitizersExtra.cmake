@@ -1,0 +1,11 @@
+option(ENABLE_TSAN "Enable ThreadSanitizer" OFF)
+if (ENABLE_TSAN AND (CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU"))
+  add_compile_options(-fsanitize=thread -fno-omit-frame-pointer)
+  add_link_options(-fsanitize=thread)
+endif()
+
+option(ENABLE_MSAN "Enable MemorySanitizer" OFF)
+if (ENABLE_MSAN AND (CMAKE_CXX_COMPILER_ID MATCHES "Clang"))
+  add_compile_options(-fsanitize=memory -fno-omit-frame-pointer -fsanitize-memory-track-origins)
+  add_link_options(-fsanitize=memory -fsanitize-memory-track-origins)
+endif()

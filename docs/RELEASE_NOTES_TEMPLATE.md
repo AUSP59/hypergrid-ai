@@ -1,0 +1,13 @@
+# HyperGrid-AI vX.Y.Z
+
+## Highlights
+- ...
+
+## Breaking Changes
+- ...
+
+## Security
+- ...
+
+## Misc
+- ...

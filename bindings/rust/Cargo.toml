@@ -1,0 +1,13 @@
+[package]
+name = "hypergrid-ai-sys"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Rust FFI bindings to HyperGrid-AI C ABI"
+links = "hypergridc"
+
+[build-dependencies]
+cc = "1"
+
+[dependencies]
+libc = "0.2"

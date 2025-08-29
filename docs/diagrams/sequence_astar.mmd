@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant C as Client
+  participant A as API
+  participant L as libhypergrid
+  C->>A: POST /astar {start, goal, grid}
+  A->>L: astar(start, goal, grid)
+  L-->>A: path, cost
+  A-->>C: 200 OK + JSON

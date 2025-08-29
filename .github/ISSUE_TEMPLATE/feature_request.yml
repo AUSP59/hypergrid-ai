@@ -1,0 +1,14 @@
+name: Feature request
+description: Propose a new idea
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: Problem statement, description: What problem do you want to solve? }
+    validations: { required: true }
+  - type: textarea
+    id: solution
+    attributes: { label: Proposed solution }
+  - type: textarea
+    id: alt
+    attributes: { label: Alternatives considered }

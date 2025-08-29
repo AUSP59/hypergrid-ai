@@ -1,0 +1,23 @@
+name: self-check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  permissions:
+  contents: read
+jobs:
+  verify:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Run self check
+        run: python3 tools/self_check.py
+      - name: Lint markdown and yaml
+        run: |
+          pipx install codespell
+          pipx install mdformat
+          pipx install yamllint
+          codespell || true
+          yamllint .

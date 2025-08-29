@@ -1,0 +1,22 @@
+name: OPA Policy on SBOM (warn-only)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  opa:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install syft & opa
+        uses: anchore/sbom-action/download-syft@v0
+      - run: |
+          curl -L -o opa https://openpolicyagent.org/downloads/latest/opa_linux_amd64_static
+          chmod +x opa && sudo mv opa /usr/local/bin/opa
+      - name: Generate SBOM (dir)
+        run: syft dir:. -o spdx-json=sbom.tmp.spdx.json || true
+      - name: Evaluate policy (warn-only)
+        run: |
+          opa eval -f pretty -i sbom.tmp.spdx.json -d policies 'data.sbom.deny' || true

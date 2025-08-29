@@ -1,0 +1,24 @@
+name: CLI Smoke
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  permissions:
+  contents: read
+jobs:
+  smoke:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build -j2
+      - name: Smoke
+        run: |
+          BIN=$(find build -type f -name "*hypergrid*cli*" -o -name "hypergrid_cli" | head -n1 || true)
+          if [ -n "$BIN" ]; then
+            "$BIN" --help || exit 1
+          else
+            echo "No CLI discovered; skipping."
+          fi

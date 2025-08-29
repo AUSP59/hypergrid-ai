@@ -1,0 +1,9 @@
+@startuml
+skinparam monochrome true
+rectangle Client
+node API
+component "libhypergrid" as Core
+Client --> API : HTTP JSON
+API --> Core : C++ calls
+Core --> API : results
+@enduml

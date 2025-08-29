@@ -1,0 +1,9 @@
+optConfig:
+  optOutPrivateRepos: false
+  optOutPublicRepos: false
+branchProtection:
+  enforce_admins: true
+  require_code_owner_reviews: true
+  required_linear_history: true
+  dismiss_stale_reviews: true
+outside: true

@@ -1,0 +1,25 @@
+name: ci-matrix
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+   { branches: [ main ] }
+   {}
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        build: [Release]
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/get-cmake@latest
+      - name: Configure
+        run: cmake -S . -B build -D CMAKE_BUILD_TYPE=${{ matrix.build }} -D HYPERGRID_ENABLE_TESTS=ON
+      - name: Build
+        run: cmake --build build --config ${{ matrix.build }}
+      - name: Tests
+        run: ctest --test-dir build --output-on-failure --build-config ${{ matrix.build }}

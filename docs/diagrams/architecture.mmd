@@ -1,0 +1,7 @@
+flowchart TB
+  Client -->|JSON/HTTP| API[/hypergrid-serve/]
+  API --> Core[libhypergrid]
+  Core --> Heuristics
+  Core --> Graph[Hex Grid]
+  API --> Metrics[Prometheus /metrics]
+  API --> Logging[JSON Logs]

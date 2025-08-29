@@ -1,0 +1,16 @@
+name: hypergrid-ai
+base: core22
+summary: Verifiable path planning primitives
+description: |
+  HyperGrid-AI CLI built from C++20 sources.
+grade: stable
+confinement: strict
+apps:
+  hypergrid:
+    command: usr/bin/hypergrid_cli
+parts:
+  hypergrid:
+    plugin: cmake
+    source: .
+    build-packages: [g++, cmake, ninja-build]
+    stage-packages: []

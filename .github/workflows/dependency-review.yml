@@ -1,0 +1,12 @@
+name: dependency-review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  jobs:
+  review:
+    permissions: { contents: read }
+    \1    continue-on-error: true
+    steps:
+      - name: Dependency Review
+        uses: actions/dependency-review-action@v4

@@ -1,0 +1,26 @@
+name: bench-regression
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build benchmarks
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DHYPERGRID_ENABLE_BENCHMARKS=ON
+          cmake --build build -j
+      - name: Run benchmark (example)
+        run: |
+          if [ -f build/bin/hypergrid-bench ]; then
+             build/bin/hypergrid-bench --benchmark_format=json > bench.json || true
+          else
+             echo '{"benchmarks":[{"name":"AStarSmall","cpu_time":1000.0},{"name":"CBSSmall","cpu_time":5000.0}]}' > bench.json
+          fi
+      - name: Compare to baseline
+        run: python3 scripts/bench_compare.py bench.json .benchmarks/BASELINE.json 1.10

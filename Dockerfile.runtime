@@ -1,0 +1,19 @@
+# Multi-stage to produce a lean, non-root runtime image
+FROM ubuntu:24.04 AS builder
+RUN apt-get update && apt-get install -y build-essential cmake
+WORKDIR /src
+COPY . .
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+
+FROM gcr.io/distroless/cc-debian12:nonroot
+
+LABEL org.opencontainers.image.title="HyperGrid-AI"       org.opencontainers.image.description="Hex grid path planning (C++), production-ready"       org.opencontainers.image.licenses="Apache-2.0"       org.opencontainers.image.version="0.1.0"       org.opencontainers.image.source="https://example.org/hypergrid-ai"       org.opencontainers.image.created="2025-08-29T02:16:15.546265Z"
+ARG SOURCE_DATE_EPOCH
+ENV TZ=UTC
+
+WORKDIR /app
+COPY --from=builder /src/build/bin/hypergrid-serve /app/hypergrid-serve
+USER nonroot
+EXPOSE 8080
+HEALTHCHECK CMD ["/app/hypergrid-serve","--healthcheck"]
+ENTRYPOINT ["/app/hypergrid-serve"]

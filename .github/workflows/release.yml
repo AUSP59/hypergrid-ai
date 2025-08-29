@@ -1,0 +1,72 @@
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+name: Release
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  permissions:
+  contents: write
+jobs:
+  build-release:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build
+      
+      - name: Update version header
+        run: bash tools/update_version_header.sh "${GITHUB_REF_NAME}"
+
+- name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build -j2
+      - name: Package
+        run: cpack --config build/CPackConfig.cmake || true
+      - name: Checksums
+        run: |
+          mkdir -p dist
+          find build -maxdepth 2 -type f -name "*.tar.*" -o -name "*.deb" -o -name "*.rpm" -o -name "hypergrid*" | xargs -I{} cp -v {} dist/ || true
+          (cd dist && sha256sum * > SHA256SUMS.txt) || true
+      - name: SBOM (syft) best-effort
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
+          syft dir:. -o spdx-json=dist/sbom.spdx.json || true
+      - name: Extra artifacts
+      - name: Upload Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            
+            dist/**dist/**
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3.4.0
+      - name: Sign artifacts (keyless)
+        env:
+          COSIGN_EXPERIMENTAL: "1"
+        run: |
+          if [ -d dist ]; then
+            for f in dist/*; do
+              [ -f "$f" ] || continue
+              cosign sign-blob --yes "$f" \
+                --output-certificate "${f}.pem" \
+                --output-signature "${f}.sig"
+            done
+          fi
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3.4.0
+      - name: Attest SBOMs (keyless)
+        env:
+          COSIGN_EXPERIMENTAL: "1"
+        run: |
+          for f in sbom*.json sbom/*.json image.sbom.*.json 2>/dev/null; do
+            [ -f "$f" ] || continue
+            cosign attest --predicate "$f" --type spdx --yes \
+              --predicate-type application/spdx+json \
+              --rekor-url https://rekor.sigstore.dev \
+              --keyless || true
+          done

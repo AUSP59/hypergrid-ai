@@ -1,0 +1,16 @@
+name: codespell
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  spell:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: codespell-project/actions-codespell@v2
+        with:
+          skip: ./.git,./.codespellignore,./site
+          ignore-words-file: ./.codespellignore

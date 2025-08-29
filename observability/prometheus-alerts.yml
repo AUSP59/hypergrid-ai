@@ -1,0 +1,13 @@
+groups:
+- name: hypergrid.rules
+  rules:
+  - alert: HighErrorRate
+    expr: sum(rate(http_requests_total{status=~"5.."}[5m])) by (job) / sum(rate(http_requests_total[5m])) by (job) > 0.01
+    for: 10m
+    labels: { severity: warning }
+    annotations: { summary: "High 5xx rate on {{ $labels.job }}" }
+  - alert: HighLatencyP95
+    expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.2
+    for: 10m
+    labels: { severity: warning }
+    annotations: { summary: "p95 latency over 200ms" }

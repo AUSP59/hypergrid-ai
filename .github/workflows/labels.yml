@@ -1,0 +1,14 @@
+name: Sync Labels
+on:
+  workflow_dispatch:
+  permissions:
+  contents: read
+jobs:
+  labels:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: crazy-max/ghaction-github-labeler@v5
+        with:
+          yaml-file: .github/labels.yml
+          skip-delete: false

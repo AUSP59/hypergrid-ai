@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HyperGrid Map JSON",
+  "type": "object",
+  "required": [
+    "radius",
+    "cells"
+  ],
+  "properties": {
+    "radius": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "q",
+          "r",
+          "blocked",
+          "terrain_cost"
+        ],
+        "properties": {
+          "q": {
+            "type": "integer"
+          },
+          "r": {
+            "type": "integer"
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "terrain_cost": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

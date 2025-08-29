@@ -1,0 +1,4 @@
+Contact: mailto:security@hypergrid-ai.org
+Policy: https://example.org/security
+Encryption: https://example.org/pgp.txt
+Preferred-Languages: en

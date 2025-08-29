@@ -1,0 +1,2 @@
+map,start_q,start_r,goal_q,goal_r,algo
+examples/map_small.txt,0,0,3,-2,tdastar

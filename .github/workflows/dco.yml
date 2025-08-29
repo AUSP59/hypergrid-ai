@@ -1,0 +1,13 @@
+name: DCO
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  dco:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: tim-actions/dco@v1.3.0

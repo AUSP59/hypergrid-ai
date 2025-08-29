@@ -1,0 +1,28 @@
+name: Dockle
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  dockle:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (Alpine)
+        id: build
+        run: |
+          if [ -f docker/Dockerfile.alpine ]; then
+            docker build -f docker/Dockerfile.alpine -t hypergrid:test .
+            echo "built=true" >> $GITHUB_OUTPUT
+          else
+            echo "built=false" >> $GITHUB_OUTPUT
+          fi
+      - name: Run Dockle
+        if: steps.build.outputs.built == 'true'
+        uses: erzz/dockle-action@v1
+        with:
+          image: hypergrid:test
+        continue-on-error: true

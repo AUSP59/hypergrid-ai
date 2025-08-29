@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "map": {
+      "type": "string"
+    },
+    "agents": {
+      "type": "object"
+    },
+    "allow_wait": {
+      "type": "boolean"
+    },
+    "objective": {
+      "type": "string",
+      "enum": [
+        "soc",
+        "makespan"
+      ]
+    },
+    "heuristic": {
+      "type": "string",
+      "enum": [
+        "card",
+        "first",
+        "maxdelta"
+      ]
+    },
+    "max_nodes": {
+      "type": "integer"
+    },
+    "hold_goals": {
+      "type": "boolean"
+    },
+    "ecbs_w": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "map",
+    "agents"
+  ],
+  "additionalProperties": true
+}

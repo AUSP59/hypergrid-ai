@@ -1,0 +1,16 @@
+name: Coverage Gate
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  jobs:
+  gate:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install llvm-cov
+        run: sudo apt-get update && sudo apt-get install -y llvm
+      - name: Build with coverage
+        run: bash tools/coverage_llvm.sh
+      - name: Gate
+        run: python3 tools/coverage_gate_llvm.py

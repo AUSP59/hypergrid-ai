@@ -1,0 +1,10 @@
+steps:
+  - name: build
+    expected_materials: ["ALLOW *"]
+    expected_products: ["ALLOW build/**"]
+    thresholds: 1
+inspect:
+  - name: sbom-present
+    run: "test -f SBOM.cdx.json && test -f SBOM.spdx.json"
+    materials: ["DISALLOW"]
+    products: ["DISALLOW"]

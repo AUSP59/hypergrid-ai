@@ -1,0 +1,27 @@
+name: coverage
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+   { branches: [ main ] }
+   {}
+permissions:
+  contents: read
+jobs:
+  cov:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install lcov
+        run: sudo apt-get update && sudo apt-get install -y lcov
+      - name: Configure with coverage flags
+        run: cmake -S . -B build -D CMAKE_BUILD_TYPE=Debug -D HYPERGRID_ENABLE_TESTS=ON
+      - name: Build & Test
+        run: cmake --build build && ctest --test-dir build --output-on-failure
+      - name: Capture
+        run: lcov --directory build --capture --output-file coverage.info || true
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: lcov
+          path: coverage.info

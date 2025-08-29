@@ -1,0 +1,11 @@
+{
+  "name": "HyperGrid-AI",
+  "image": "mcr.microsoft.com/devcontainers/cpp:ubuntu-24.04",
+  "features": { "ghcr.io/devcontainers/features/common-utils:2": {} },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.cpptools-extension-pack", "ms-vscode.cmake-tools", "twxs.cmake"]
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ninja-build valgrind clang-tidy cppcheck && git config --global core.autocrlf input"
+}

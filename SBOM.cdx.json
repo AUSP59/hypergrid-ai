@@ -1,0 +1,53 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2025-08-29T00:25:28Z",
+    "component": {
+      "type": "application",
+      "name": "HyperGrid-AI",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "HyperGrid-AI Contributors"
+      }
+    ],
+    "properties": [
+      {
+        "name": "generated-by",
+        "value": "self-check script"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "Qt6",
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "name": "OpenMP",
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "name": "MPI",
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "name": "Doxygen",
+      "scope": "build"
+    }
+  ]
+}

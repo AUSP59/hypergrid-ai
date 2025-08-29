@@ -1,0 +1,3 @@
+[codespell]
+ignore-words-list=hte,teh,thru
+skip=*.png,*.jpg,*.svg,*.pdf,*.lock

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HyperGrid Multi-Agent Solution",
+  "type": "object",
+  "required": [
+    "version",
+    "found",
+    "paths"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "found": {
+      "type": "boolean"
+    },
+    "cost": {
+      "type": "integer"
+    },
+    "nodes": {
+      "type": "integer"
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "cost",
+          "steps"
+        ],
+        "properties": {
+          "cost": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "q",
+                "r",
+                "t"
+              ],
+              "properties": {
+                "q": {
+                  "type": "integer"
+                },
+                "r": {
+                  "type": "integer"
+                },
+                "t": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

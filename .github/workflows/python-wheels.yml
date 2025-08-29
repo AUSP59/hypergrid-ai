@@ -1,0 +1,20 @@
+name: python-wheels
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  wheels:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Build sdist/wheels (Linux x86_64)
+        run: |
+          pip install build pybind11 scikit-build-core
+          cd bindings/python
+          python -m build

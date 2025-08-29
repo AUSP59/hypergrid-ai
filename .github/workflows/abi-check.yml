@@ -1,0 +1,31 @@
+name: ABI Check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  permissions:
+  contents: read
+jobs:
+  abi:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: sudo apt-get update && sudo apt-get install -y abi-dumper abi-compliance-checker cmake ninja-build
+      - name: Build shared (if supported)
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON || true
+          cmake --build build -j || true
+      - name: Dump ABI (best effort)
+        run: |
+          LIB=$(find build -name "*.so" -o -name "*.dylib" | head -n1 || true)
+          if [ -n "$LIB" ]; then
+            abi-dumper "$LIB" -o abi.dump -public-headers include || true
+          else
+            echo "No shared library found; skipping ABI dump."
+          fi
+      - name: Compare ABI (skip if no baseline)
+        run: |
+          if [ -f abi.dump ]; then
+            echo "No stored baseline in repo; you can add one under tools/abi/baseline/"
+          fi

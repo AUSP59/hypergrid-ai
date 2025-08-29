@@ -1,0 +1,5 @@
+PROJECT_NAME           = "HyperGrid-AI"
+OUTPUT_DIRECTORY       = "docs/api"
+GENERATE_HTML          = YES
+RECURSIVE              = YES
+INPUT                  = include src

@@ -1,0 +1,14 @@
+name: commitlint
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  lint:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: wagoid/commitlint-github-action@v6
+        with: { failOnWarnings: false }

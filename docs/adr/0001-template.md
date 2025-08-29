@@ -1,0 +1,9 @@
+# ADR 0001: Template
+## Status
+Proposed
+## Context
+Decision to be made...
+## Decision
+...
+## Consequences
+...

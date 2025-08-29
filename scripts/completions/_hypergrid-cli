@@ -1,0 +1,2 @@
+#compdef hypergrid-cli
+_arguments   '--algorithm[choose algo]:algo:(astar tdastar sipp hpa sma)'   '--start[Axial start q,r]'   '--goal[Axial goal q,r]'   '--map[path to map]'   '--json[emit JSON]'   '--allow-wait[allow waits]'   '--stride[coarse stride]'   '--mem-limit[MB for SMA*]'

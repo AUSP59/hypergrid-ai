@@ -1,0 +1,24 @@
+[Unit]
+Description=HyperGrid-AI REST service
+After=network.target
+
+[Service]
+User=hypergrid
+Group=hypergrid
+ExecStart=/usr/bin/hypergrid-serve --port 8080
+Restart=on-failure
+AmbientCapabilities=
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ReadWritePaths=/var/log/hypergrid
+RuntimeDirectory=hypergrid
+WorkingDirectory=/
+LogsDirectory=hypergrid
+
+[Install]
+WantedBy=multi-user.target

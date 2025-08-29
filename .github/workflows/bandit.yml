@@ -1,0 +1,16 @@
+name: bandit (python scripts)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  permissions:
+  contents: read
+jobs:
+  bandit:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install bandit
+        run: pipx install bandit || pip install --user bandit
+      - name: Run bandit (warn-only)
+        run: ~/.local/bin/bandit -r . || bandit -r . || true

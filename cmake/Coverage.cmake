@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+function(enable_coverage TARGET_NAME)
+  if (CMAKE_CXX_COMPILER_ID MATCHES "Clang|AppleClang")
+    target_compile_options(${TARGET_NAME} PRIVATE -fprofile-instr-generate -fcoverage-mapping)
+    target_link_options(${TARGET_NAME} PRIVATE -fprofile-instr-generate)
+  elseif (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    target_compile_options(${TARGET_NAME} PRIVATE --coverage)
+    target_link_options(${TARGET_NAME} PRIVATE --coverage)
+  endif()
+endfunction()

@@ -1,0 +1,12 @@
+name: Docker Alpine Build (manual)
+on: { workflow_dispatch: {} }
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build -f docker/Dockerfile.alpine -t hypergrid:alpine .

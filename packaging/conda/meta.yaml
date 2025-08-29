@@ -1,0 +1,17 @@
+package:
+  name: hypergrid-ai
+  version: "11.0.0"
+source:
+  path: ../..
+build:
+  number: 0
+  script: |
+    mkdir build && cd build
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PREFIX ..
+    cmake --build . --config Release --target install
+requirements:
+  host: []
+  run: []
+about:
+  license: Apache-2.0
+  summary: Verifiable, portable path planning on hex grids.

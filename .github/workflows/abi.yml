@@ -1,0 +1,16 @@
+name: ABI Compliance
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+  permissions:
+  contents: read
+jobs:
+  abi:
+    \1    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: cmake --preset release && cmake --build --preset release
+      - name: ABI check (template)
+        run: echo "Integrate abi-dumper/abi-compliance-checker as needed"

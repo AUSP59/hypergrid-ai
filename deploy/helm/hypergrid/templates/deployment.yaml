@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: hypergrid }
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector: { matchLabels: { app: hypergrid } }
+  template:
+    metadata: { labels: { app: hypergrid } }
+    spec:
+      securityContext: { runAsNonRoot: true }
+      containers:
+      - name: api
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        ports: [{containerPort: 8080}]
+        readinessProbe: { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 3 }
+        livenessProbe:  { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 10 }

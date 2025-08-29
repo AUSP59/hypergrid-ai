@@ -1,0 +1,6 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name":"Run server","type":"cppdbg","request":"launch","program":"${workspaceFolder}/build/release/apps/hypergrid-serve","args":["8080"],"cwd":"${workspaceFolder}","MIMode":"gdb"}
+  ]
+}

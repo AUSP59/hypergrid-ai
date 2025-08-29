@@ -1,0 +1,19 @@
+FROM debian:stable-slim AS build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake ninja-build && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY . .
+RUN cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build -j && cpack --config build/CPackConfig.cmake
+
+FROM debian:stable-slim
+LABEL org.opencontainers.image.title="HyperGrid-AI" \
+      org.opencontainers.image.description="Verifiable path planning primitives" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.source="https://github.com/AUSP59/HyperGrid-AI"
+COPY --from=build /src/build/bin /usr/local/bin
+ENTRYPOINT ["hypergrid_cli"]
+
+RUN useradd -m -u 10001 hypergrid && mkdir -p /home/hypergrid && chown -R hypergrid:hypergrid /usr/local/bin
+USER hypergrid
+
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD hypergrid_cli --version || exit 1

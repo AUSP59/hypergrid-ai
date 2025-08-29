@@ -1,0 +1,20 @@
+# Maintainer: HyperGrid-AI Maintainers <maintainers@example.org>
+pkgname=hypergrid-ai
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Verifiable path planning primitives in modern C++"
+arch=('x86_64' 'aarch64')
+url="https://github.com/AUSP59/HyperGrid-AI"
+license=('MIT')
+makedepends=('cmake' 'ninja' 'gcc')
+source=("$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('CHANGE_ME')
+
+build() {
+  cmake -S "$srcdir/HyperGrid-AI-$pkgver" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+  cmake --build build -j
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

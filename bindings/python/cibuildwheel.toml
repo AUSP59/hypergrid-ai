@@ -1,0 +1,9 @@
+[tool.cibuildwheel]
+build = "cp3?-*"
+skip = "pp* *-musllinux_*"
+test-command = "python -c "import hypergrid_ai; print('ok')""
+manylinux-x86_64-image = "manylinux_2_28"
+repair-wheel-command = ""
+
+[tool.cibuildwheel.linux]
+environment = { CXX="g++" }

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(consumer_min LANGUAGES CXX)
+find_package(HyperGridAI REQUIRED)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE HyperGridAI::hypergrid)
+target_compile_features(consumer PRIVATE cxx_std_20)

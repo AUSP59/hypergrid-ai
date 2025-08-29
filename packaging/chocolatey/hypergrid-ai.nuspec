@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>hypergrid-ai</id>
+    <version>0.1.0</version>
+    <title>HyperGrid-AI</title>
+    <authors>AUSP59</authors>
+    <description>Verifiable path planning primitives</description>
+    <licenseUrl>https://github.com/AUSP59/HyperGrid-AI/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://github.com/AUSP59/HyperGrid-AI</projectUrl>
+    <tags>cpp ai grid path-planning</tags>
+  </metadata>
+</package>

@@ -1,0 +1,43 @@
+openapi: 3.0.3
+info:
+  title: HyperGrid-AI API
+  version: 1.0.0
+paths:
+  /healthz:
+    get:
+      responses:
+        '200': { description: OK }
+  /astar:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AStarRequest'
+      responses:
+        '200':
+          description: Path found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AStarResponse'
+components:
+  schemas:
+    AStarRequest:
+      type: object
+      required: [start, goal, width, height]
+      properties:
+        start: { type: array, items: { type: integer }, minItems: 2, maxItems: 2 }
+        goal:  { type: array, items: { type: integer }, minItems: 2, maxItems: 2 }
+        width: { type: integer, minimum: 1 }
+        height:{ type: integer, minimum: 1 }
+        obstacles:
+          type: array
+          items: { type: array, items: { type: integer }, minItems: 2, maxItems: 2 }
+    AStarResponse:
+      type: object
+      required: [path, cost]
+      properties:
+        path: { type: array, items: { type: array, items: { type: integer }, minItems: 2, maxItems: 2 } }
+        cost: { type: number, minimum: 0 }

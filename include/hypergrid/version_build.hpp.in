@@ -1,0 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
+#pragma once
+#define HG_BUILD_GIT_SHA "@HG_GIT_SHA@"
+#define HG_BUILD_VERSION "@PROJECT_VERSION@"
